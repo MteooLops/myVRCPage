@@ -1,0 +1,93 @@
+---
+import "../styles/global.css";
+
+const image = "/world-image.png";
+const bgimage = "/bg.png";
+const userImage = "/user-image.png";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/user-image.png" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Mteoo's Page</title>
+  </head>
+  <body>
+    <div
+      id="loadingScreen"
+      class="fixed inset-0 flex flex-col items-center justify-center h-screen bg-[#002635] text-white"
+    >
+      <img src={image} alt="World Image" class="w-90 rounded-[10%]" />
+      <p
+        id="loadingText"
+        class="flex flex-col items-center justify-center text-lg font-light mt-10 bg-[rgba(0,0,0,0.5)] w-90 p-10 rounded-lg"
+      >
+        Initializing World...
+      </p>
+    </div>
+
+    <div id="mainContent" class="hidden">
+      <img
+        src={bgimage}
+        alt="World Image"
+        class="fixed inset-0 -z-10 w-full h-screen object-cover"
+      />
+
+      <div
+        id="menu"
+        class="flex flex-col items-center justify-center h-screen text-white"
+      >
+        <div class="bg-[rgb(10,10,10)] rounded-xl">
+          <div class="header">
+            <!-- header -->
+            <div class="user flex items-center space-x-4 bg-[rgba(0,0,0,0.5)] p-3 rounded-xl w-70">
+              <div class="img">
+                <img
+                  src={userImage}
+                  alt="User Image"
+                  class="w-10 h-10 rounded-full"
+                />
+              </div>
+              <div class="name">
+                <p class="text-lg font-bold">Mteoo</p>
+                <div class="flex items-center gap-2">
+                  <span
+                    class="h-2.5 w-2.5 rounded-full bg-orange-400"
+                    aria-hidden="true"
+                  ></span>
+                  <p class="text-lg font-light bolder">*click*</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<script>
+  const initializingRandom = Math.floor(Math.random() * 4001) + 1000;
+  const loadingScreen = document.querySelector("#loadingText");
+  const loadingDiv = document.querySelector<HTMLDivElement>("#loadingScreen");
+
+  const skip = 1; // Set to true to skip the loading screen
+
+  if (skip == 1) {
+    setTimeout(() => {
+      loadingScreen.textContent = "Connecting";
+      setTimeout(() => {
+        loadingScreen.textContent = "Joining";
+        setTimeout(() => {
+          loadingDiv.style.display = "none";
+          document.querySelector("#mainContent").classList.remove("hidden");
+        }, 1000);
+      }, 1000);
+    }, initializingRandom);
+  } else {
+    loadingDiv.style.display = "none";
+    document.querySelector("#mainContent").classList.remove("hidden");
+  }
+</script>
