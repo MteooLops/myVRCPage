@@ -22,7 +22,7 @@ const userImage = "/user-image.png";
       <img src={image} alt="World Image" class="w-90 rounded-[10%]" />
       <p
         id="loadingText"
-        class="flex flex-col items-center justify-center text-lg font-light mt-10 bg-[rgba(0,0,0,0.5)] w-90 p-10 rounded-lg"
+        class="flex flex-col items-center justify-center text-lg mt-10 bg-[rgba(0,0,0,0.5)] w-90 p-10 rounded-lg"
       >
         Initializing World...
       </p>
@@ -39,10 +39,9 @@ const userImage = "/user-image.png";
         id="menu"
         class="flex flex-col items-center justify-center h-screen text-white"
       >
-        <div class="bg-[rgb(10,10,10)] rounded-xl">
+        <div class="bg-[rgb(10,10,10)] rounded-xl flex flex-row justify-between items-center w-90">
           <div class="header">
-            <!-- header -->
-            <div class="user flex items-center space-x-4 bg-[rgba(0,0,0,0.5)] p-3 rounded-xl w-70">
+            <div class="user flex items-center space-x-4 px-2 py-1 rounded-xl w-55">
               <div class="img">
                 <img
                   src={userImage}
@@ -53,14 +52,17 @@ const userImage = "/user-image.png";
               <div class="name">
                 <p class="text-lg font-bold">Mteoo</p>
                 <div class="flex items-center gap-2">
-                  <span
-                    class="h-2.5 w-2.5 rounded-full bg-orange-400"
-                    aria-hidden="true"
-                  ></span>
-                  <p class="text-lg font-light bolder">*click*</p>
+                  <span class="h-2 w-2 rounded-full bg-orange-400"></span>
+                  <p class="text-sm font-semibold text-gray-300">*click*</p>
                 </div>
               </div>
             </div>
+          </div>
+          <div class="time">
+            <h1 id="time" class="text-2xl font-bold"></h1>
+          </div>
+          <div class="vbucks">
+            <p class="text-lg font-bold">$0</p>
           </div>
         </div>
       </div>
@@ -73,9 +75,9 @@ const userImage = "/user-image.png";
   const loadingScreen = document.querySelector("#loadingText");
   const loadingDiv = document.querySelector<HTMLDivElement>("#loadingScreen");
 
-  const skip = 1; // Set to true to skip the loading screen
+  const skip = 1; // 1 = skip
 
-  if (skip == 1) {
+  if (skip == 0) {
     setTimeout(() => {
       loadingScreen.textContent = "Connecting";
       setTimeout(() => {
@@ -90,4 +92,14 @@ const userImage = "/user-image.png";
     loadingDiv.style.display = "none";
     document.querySelector("#mainContent").classList.remove("hidden");
   }
+
+  const timeElement = document.querySelector("#time");
+  function updateTime() {
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2, "0");
+    const minutes = now.getMinutes().toString().padStart(2, "0");
+    timeElement.textContent = `${hours}:${minutes}`;
+  }
+  updateTime();
+  setInterval(updateTime, 60000);
 </script>
