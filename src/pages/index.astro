@@ -37,9 +37,9 @@ const userImage = "/user-image.png";
 
       <div
         id="menu"
-        class="flex flex-col items-center justify-center h-screen text-white"
+        class="flex flex-col items-center justify-center h-screen text-white max-w-[600px] mx-auto"
       >
-        <div class="bg-[rgb(10,10,10)] rounded-xl flex flex-row justify-between items-center w-90">
+        <div class="relative bg-[rgb(8,8,8)] rounded-customheader flex flex-row items-center w-[100%] max-w-[600px] px-2 py-1">
           <div class="header">
             <div class="user flex items-center space-x-4 px-2 py-1 rounded-xl w-55">
               <div class="img">
@@ -58,11 +58,56 @@ const userImage = "/user-image.png";
               </div>
             </div>
           </div>
-          <div class="time">
+          <div class="time absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
             <h1 id="time" class="text-2xl font-bold"></h1>
           </div>
-          <div class="vbucks">
-            <p class="text-lg font-bold">$0</p>
+        </div>
+
+        <div class="h-[100px] bg-[rgb(11,11,11)] w-[100%] justify-center flex flex-col items-center h-fit px-6 py-4 rounded-b-lg">
+          <div class="text">
+            <h1>Launch Pad</h1>
+            <div class=""></div>
+          </div>
+
+          <div class="img">
+            <div
+              id="example-slider"
+              class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth"
+            >
+              <img
+                src="showcase/1.png"
+                alt="Showcase 1"
+                class="w-full shrink-0 snap-center object-cover"
+              />
+              <img
+                src="showcase/2.png"
+                alt="Showcase 2 "
+                class="w-full shrink-0 snap-center object-cover"
+              />
+              <img
+                src="showcase/3.png "
+                alt="Showcase 3"
+                class="w-full shrink-0 snap-center object-cover"
+              />
+            </div>
+            <div class="mt-2 flex justify-between">
+              <button
+                id="previous-slide"
+                type="button"
+                aria-label="Previous image"
+              >
+                Previous
+              </button>
+              <button id="next-slide" type="button" aria-label="Next image">
+                Next
+              </button>
+            </div>
+          </div>
+          <div class="grid grid grid-cols-2 gap-4 mt-4">
+            <button>My Avatars</button>
+            <button>Commissions</button>
+            <button>About Me</button>
+            <button>Socials</button>
           </div>
         </div>
       </div>
@@ -75,9 +120,9 @@ const userImage = "/user-image.png";
   const loadingScreen = document.querySelector("#loadingText");
   const loadingDiv = document.querySelector<HTMLDivElement>("#loadingScreen");
 
-  const skip = 1; // 1 = skip
+  const skip = true; // 1 = skip
 
-  if (skip == 0) {
+  if (skip == false) {
     setTimeout(() => {
       loadingScreen.textContent = "Connecting";
       setTimeout(() => {
@@ -102,4 +147,14 @@ const userImage = "/user-image.png";
   }
   updateTime();
   setInterval(updateTime, 60000);
+
+  const slider = document.querySelector<HTMLDivElement>("#example-slider");
+
+  document.querySelector("#previous-slide")?.addEventListener("click", () => {
+    slider?.scrollBy({ left: -slider.clientWidth, behavior: "smooth" });
+  });
+
+  document.querySelector("#next-slide")?.addEventListener("click", () => {
+    slider?.scrollBy({ left: slider.clientWidth, behavior: "smooth" });
+  });
 </script>

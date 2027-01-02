@@ -7,3 +7,7 @@ body {
   font-weight: 700;
   font-style: normal;
 }
+
+.rounded-customheader {
+  border-radius: 10px 10px 0 0;
+}
